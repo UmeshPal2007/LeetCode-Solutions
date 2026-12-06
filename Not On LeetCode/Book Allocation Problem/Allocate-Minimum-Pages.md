@@ -134,76 +134,6 @@ class Solution {
 }
 ```
 
-## 6. Line-by-Line Explanation
-
-### Main Method
-
--   `int n = pages.length;` --- Stores the number of books.
--   `if (n == 0 || m <= 0 || m > n)` --- Checks invalid cases. Every
-    student must receive at least one book.
--   `return -1;` --- Indicates that a valid allocation does not exist.
--   `long low = 0;` and `long high = 0;` --- Initialize the
-    binary-search boundaries.
--   `for (int page : pages)` --- Visits every book to calculate the
-    boundaries.
--   `low = Math.max(low, page);` --- Finds the largest individual book.
-    This is the minimum possible answer.
--   `high += page;` --- Calculates the total pages. This is a valid
-    upper bound.
--   `long answer = high;` --- Stores the best feasible answer found so
-    far. The upper bound is feasible when `1 <= m <= n`.
--   `while (low <= high)` --- Continues while the search interval is
-    valid.
--   `long mid = low + (high - low) / 2;` --- Calculates the middle limit
-    while avoiding possible overflow from `low + high`.
--   `if (isPossible(pages, m, mid))` --- Checks whether the books can be
-    allocated within this page limit using at most `m` students.
--   `answer = mid;` --- Saves this feasible limit as a potential
-    minimum.
--   `high = mid - 1;` --- Searches smaller limits for a better answer.
--   `low = mid + 1;` --- If the limit is impossible, searches larger
-    limits.
--   `return answer;` --- Returns the smallest feasible maximum page
-    count.
-
-### Helper Method: `isPossible()`
-
--   `int students = 1;` --- Starts with the first student.
--   `long currentPages = 0;` --- Tracks the pages assigned to the
-    current student.
--   `for (int page : pages)` --- Processes books in their original
-    order.
--   `if (currentPages + page <= maxPages)` --- Checks whether the
-    current student can receive this book without crossing the guessed
-    limit.
--   `currentPages += page;` --- Assigns the book to the current student.
--   `else` --- The current student cannot receive this book within the
-    limit.
--   `students++;` --- Moves to the next student.
--   `currentPages = page;` --- Assigns the current book to the new
-    student.
--   `if (students > m)` --- Checks whether more than the allowed number
-    of students is required.
--   `return false;` --- The guessed limit is too small.
--   `return true;` --- The allocation is possible using at most `m`
-    students.
-
-## 7. Complexity Analysis
-
-Let: - `n` = number of books - `S` = sum of all pages - `P` = maximum
-pages in one book
-
-  Operation                  Complexity
-  -------------------------- -----------------------------
-  Find search boundaries     `O(n)`
-  One feasibility check      `O(n)`
-  Binary-search iterations   `O(log(S - P + 1))`
-  **Total time**             **`O(n × log(S - P + 1))`**
-  **Auxiliary space**        **`O(1)`**
-
-The array is scanned once per feasibility check, and only a fixed number
-of variables are used.
-
 ## 8. Important Concepts to Remember
 
 -   Books must be allocated in contiguous order.
@@ -228,18 +158,6 @@ Recognize this pattern when:
 
 **Pattern: Minimize the maximum → Binary Search on Answer + Greedy
 Feasibility Check.**
-
-## 10. Related Problems
-
--   Allocate Minimum Pages / Book Allocation
--   Split Array Largest Sum --- LeetCode 410
--   Capacity To Ship Packages Within D Days --- LeetCode 1011
--   Koko Eating Bananas --- LeetCode 875
--   Painter's Partition Problem
-
-The feasibility logic differs between these problems, but the shared
-strategy is to binary-search a candidate answer and check whether it is
-possible.
 
 ```java
 import java.util.*;
