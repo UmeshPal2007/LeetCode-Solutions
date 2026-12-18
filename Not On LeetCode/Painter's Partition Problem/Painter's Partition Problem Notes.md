@@ -9,15 +9,20 @@ You are given N boards with lengths represented as an array and M painters. Each
 ---
 
 ## 2. Why Not Direct Binary Search on the Array?
-The input array of board lengths is not guaranteed to be sorted, so applying binary search directly to the array is not intuitive. Assigning all boards to a single painter leaves other painters idle and maximizes total time instead of minimizing it.
+Binary search is not going to be most intuitive approach Because
+the input array of board lengths is not guaranteed to be sorted, so applying binary search directly to the array is not intuitive. Assigning all boards to a single painter leaves other painters idle Because we have one painter who is not assigned any job while a single painter ends up having to do all the work then the time will always increase, it can never decrease. 
+Now our approach to solve the question Will be that if we have to Find out How much minimum time it takes For us to paint all the boards So why not we find out all the possible values of the time that can be taken for to paint these boards.
 
-Instead, we reframe the problem as **binary search on the answer range** (the allowed maximum painting time).
+Instead, we reframe/ Redefine the problem as **binary search on the answer range** (the allowed maximum painting time). Logically find out the value of our minimum And maximum time. So anyway, whatever will be our answer, it will fall within this range. Definitely. We will found a range. of values But all these values are not valid. Means it is not possible to paint the boards in. All these times. We have to find out the minimum Possible value.
 
 ---
 
 ## 3. Search Space (Minimum & Maximum Time)
-* **Lower bound (`min`):** — the length of the longest single board. Even with plenty of painters, the overall time cannot be less than the largest board because no board can be split.
-* **Upper bound (`max`):** — the sum of all board lengths, which occurs when a single painter paints every board.
+* **Lower bound (`min`):** — logically means That we should assign a separate painter to paint each board. Definitely we have a limit On the number of painters. But if we hypothetically think, So can we say that the work is going to be completed faster than ever.
+* the length of the longest single board. Even with plenty of painters, the overall time cannot be less than the largest board because no board can be split.
+- Suppose that if there is a 40 length board, Then it will definitely take 40 units To paint it, So even if the other painters. Finish their work first. The one with 40. Length. Board Takes exact 40 units time, So it will take us. 40 units to complete the overall work. 
+
+* **Upper bound (`max`):** — We can say that The maximum time is also equal to the sum of all board lengths, which occurs when a single painter paints every board. It cannot take more than this time to paint all the boards.
 
 Because the answer must lie inside this sorted range, we can binary search for the **smallest valid** time limit (`mid`).
 
