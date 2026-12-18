@@ -1,7 +1,7 @@
 # Aggressive Cows
 
 ## Problem Statement
-Assign $C$ cows to $N$ stalls such that the **minimum distance** between any two of them is the **largest possible**. 
+Assign $C$ cows to $N$ stalls such that the **minimum distance** between them is the **largest possible**. 
 * **Goal:** Return the largest minimum distance.
 
 ---
@@ -18,15 +18,14 @@ Assign $C$ cows to $N$ stalls such that the **minimum distance** between any two
 
 ### 1. Constraint Check (Minimum Cows)
 * Can we say that we will always have a minimum of two cows ($C \ge 2$)?
-* Yes! If there is only a single cow, the Aggressive Cows problem doesn't make sense. The problem only applies when at least two cows can fight, so we try to maximize the minimum distance between them.
-* This constraint ($C \ge 2$) is standard across all platforms where this question is asked.
+* Yes! Because If there is only a single cow, the Aggressive Cows problem doesn't make sense. The aggressive cow problem makes sense only when at least two cows can fight, so we try to maximize the minimum distance between them.
 
 ### 2. Lowest Possible Minimum Distance (`start`)
 * If we place a cow in any stall $x$, and the second cow in the very next possible position $(x + 1)$:
   * Since only **1 cow can fit in 1 stall**, we cannot place two cows closer than this.
   * No matter which case we take, the minimum distance between two cows will always remain at least $1$ (it cannot be less than $1$).
 * **Therefore, the lowest value for minimum distance is:**
-  $$\text{start} = 1$$
+  $$\text{Lowest possible minimum distance} = 1$$
 
 ### 3. Highest Possible Minimum Distance (`end`)
 * The highest value of minimum distance for any number of stalls occurs when we place two cows at the **farthest possible positions**:
@@ -34,7 +33,7 @@ Assign $C$ cows to $N$ stalls such that the **minimum distance** between any two
   * Place the second cow at the **largest** stall value.
 * A distance greater than this is not possible for the given array.
 * **Therefore, the highest possible minimum distance is:**
-  $$\text{end} = \max(\text{array}) - \min(\text{array})$$
+  $$\text{Highest Possible Minimum Distance} = \max(\text{array}) - \min(\text{array})$$
 
 ---
 
@@ -50,7 +49,6 @@ Assign $C$ cows to $N$ stalls such that the **minimum distance** between any two
 * How do we decide at every step whether our answer lies on the **left** or on the **right**?
 * **First Step:** Find out `mid`:
   $$\text{mid} = \text{start} + \frac{\text{end} - \text{start}}{2}$$
-  *(Note: In your handwritten notes, this was written as `Start + (end + Start) / 2`, which is a slight typo; the standard overflow-safe formula is `start + (end - start) / 2`.)*
 
 ---
 
@@ -77,4 +75,4 @@ We need to check whether our calculated `mid` distance is a valid minimum distan
   2. Apply **Binary Search** over that range.
   3. At each step (`mid`), write a check function to determine if that value can be a **possible answer**.
 
-> **Study Tip:** If we solve even **one** of these pattern-based problems really well, it becomes much easier to solve similar problems intuitively, build their logic, and write their solutions on our own. When doing DSA, it isn't compulsory to memorize the solution to every problem—instead, solve one problem deeply to derive the intuition, recognize the common pattern, and apply it to the rest.
+> **Study Tip:** If we solve even **one** of these pattern-based problems really well, it becomes much easier to solve similar problems intuitively, build their logic, and write their solutions on our own. When doing DSA, it isn't compulsory to see or memorize the solution to every problem—instead, Basically, we have to solve one problem deeply to derive the intuition, recognize the common pattern, and apply it to the rest problems intuitively.
