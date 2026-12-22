@@ -76,3 +76,51 @@ We need to check whether our calculated `mid` distance is a valid minimum distan
   3. At each step (`mid`), write a check function to determine if that value can be a **possible answer**.
 
 > **Study Tip:** If we solve even **one** of these pattern-based problems really well, it becomes much easier to solve similar problems intuitively, build their logic, and write their solutions on our own. When doing DSA, it isn't compulsory to see or memorize the solution to every problem—instead, Basically, we have to solve one problem deeply to derive the intuition, recognize the common pattern, and apply it to the rest problems intuitively.
+
+```java
+import java.util.Arrays;
+
+public class Main {
+
+  public static boolean isPossible(int[] arr, int N, int C, int minAllowedDist) {
+      int cows = 1, lastStallPos = arr[0];
+
+      for (int i = 1; i < N; i++) {
+        if(arr[i] - lastStallPos >= minAllowedDist) {
+          cows++;
+          lastStallPos = arr[i];
+        }
+
+        if (cows == C) {
+            return true;
+        }
+      }
+      return false;
+  }
+
+  public static int getDistance(int[] arr, int N, int C) {
+    Arrays.sort(arr);
+
+    int st = 1, end = arr[N - 1] - arr[0], ans = -1;
+
+    while (st <= end) {
+      int mid = st + (end - st) / 2;
+
+      if(isPossible(arr, N, C, mid)) {
+        ans = mid;
+        st = mid + 1;
+      } else {
+        end = mid - 1;
+      }
+    }
+    return ans;
+  }
+
+  public static void main(String[] args) {
+    int N = 5, C = 3;
+    int[] arr = {1, 2, 8, 4, 9};
+
+    System.out.println(getDistance(arr, N, C));
+  }
+}
+```
