@@ -82,7 +82,7 @@ import java.util.Arrays;
 
 public class Main {
 
-  public static boolean isPossible(int[] arr, int N, int C, int minAllowedDist) {
+  public static boolean isPossible(int[] arr, int N, int C, int minAllowedDist) { //mid is renamed as minAllowedDist here
       int cows = 1, lastStallPos = arr[0];
 
       for (int i = 1; i < N; i++) {
@@ -98,15 +98,15 @@ public class Main {
       return false;
   }
 
-  public static int getDistance(int[] arr, int N, int C) {
-    Arrays.sort(arr);
+  public static int getDistance(int[] arr, int N, int C) { //gets parameters
+    Arrays.sort(arr); //SORTING
 
-    int st = 1, end = arr[N - 1] - arr[0], ans = -1;
+    int st = 1, end = arr[N - 1] - arr[0], ans = -1; //st = 1; end = 8; ans = -1 is a placeholder which changes automatically
 
     while (st <= end) {
       int mid = st + (end - st) / 2;
 
-      if(isPossible(arr, N, C, mid)) {
+      if(isPossible(arr, N, C, mid)) { //calls isPossible with arr, N, C, mid as Parameters.
         ans = mid;
         st = mid + 1;
       } else {
@@ -116,11 +116,11 @@ public class Main {
     return ans;
   }
 
-  public static void main(String[] args) {
+  public static void main(String[] args) { //main starts the java code
     int N = 5, C = 3;
     int[] arr = {1, 2, 8, 4, 9};
 
-    System.out.println(getDistance(arr, N, C));
+    System.out.println(getDistance(arr, N, C)); //calls getDistance with arr, N, C as Parameters.
   }
 }
 ```
