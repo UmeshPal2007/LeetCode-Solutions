@@ -1,5 +1,3 @@
-
-// BRUTEFORCE APPROACH
 import java.util.Arrays;
 
 public class BRUTEFORCE {
