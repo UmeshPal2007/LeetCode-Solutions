@@ -1,6 +1,8 @@
 class Solution {
-    public static void mergeSort(int arr[], int st, int end) { // MergeSort (Recursive Function) divides the array into smaller sub-problems.
-        if (st < end) { // Base Condition : Ensures recursion stops when a subarray has a length of 1 or 0 (which is naturally sorted).
+    public static void mergeSort(int arr[], int st, int end) { // MergeSort (Recursive Function) divides the array into
+                                                               // smaller sub-problems.
+        if (st < end) { // Base Condition : Ensures recursion stops when a subarray has a length of 1 or
+                        // 0 (which is naturally sorted).
             int mid = st + (end - st) / 2; // Finds the middle index without risking integer overflow.
 
             // Recursive Divide Calls
@@ -43,6 +45,14 @@ class Solution {
         }
     }
 
+    // Helper method to display array elements
+    public static void printArray(int arr[]) {
+        for (int val : arr) {
+            System.out.print(val + " ");
+        }
+        System.out.println();
+    }
+
     // Driver Code
     public static void main(String[] args) {
         int arr[] = { 38, 27, 43, 10, 3, 9, 82, 10 };
@@ -50,17 +60,9 @@ class Solution {
         System.out.print("Original Array: ");
         printArray(arr);
 
-        mergeSort(arr, 0, arr.length - 1); //Call mergeSort
+        mergeSort(arr, 0, arr.length - 1); // Call mergeSort
 
         System.out.print("Sorted Array:   ");
         printArray(arr);
-    }
-
-    // Helper method to display array elements
-    public static void printArray(int arr[]) {
-        for (int val : arr) {
-            System.out.print(val + " ");
-        }
-        System.out.println();
     }
 }
