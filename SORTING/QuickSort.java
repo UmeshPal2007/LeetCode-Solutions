@@ -1,8 +1,7 @@
 public class QuickSort {
 
     // Partition Function
-    // All elements Smaller than Or equal to the pivot are moved To its left, and
-    // all elements Greater are moved to its right.
+    // All elements Smaller than Or equal to the pivot are moved To its left, and all elements Greater are moved to its right.
     public static int partition(int[] arr, int st, int end) {
         int idx = st - 1; // idx tracks the boundary of elements smaller than or equal to the pivot.
         int pivot = arr[end]; // Choose the last element of the current subarray as the pivot.
@@ -31,9 +30,9 @@ public class QuickSort {
 
     // QuickSort Function
     public static void quickSort(int[] arr, int st, int end) {
-        if (st < end) { // Base case: Check if the subarray has more than one element.
+        if (st < end) { // Base case: Check if the subarray has more than one element. Because if (st = end) in that case we hava only a single element left which is naturally sorted and we dont have to do a partition there.
 
-            int pivotIdx = partition(arr, st, end); // Find the pivot index that elements are correctly partitioned.
+            int pivotIdx = partition(arr, st, end); // Calls partition - Find the pivot index that elements are correctly partitioned.
             quickSort(arr, st, pivotIdx - 1); // Recursively sort the left subarray.
             quickSort(arr, pivotIdx + 1, end); // Recursively sort the right subarray.
         }
